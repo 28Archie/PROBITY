@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROBITY Construction</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Helvetica Neue', sans-serif;
+    background: url('background.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: #4b3e2b;
+  }
+  .sidebar {
+    width: 250px;
+    background-color: rgba(248, 248, 248, 0.9);
+    position: fixed;
+    height: 100%;
+    padding: 50px 30px;
+    border-right: 1px solid #ddd;
+    text-align: center;
+  }
+  .logo img {
+    width: 250px;
+    height: auto;
+  }
+  .menu {
+    margin-top: 50px;
+  }
+  .menu a, .dropdown {
+    display: block;
+    color: #6b5842;
+    text-decoration: none;
+    font-size: 14px;
+    margin: 15px 0;
+    cursor: pointer;
+  }
+  .menu a:hover, .dropdown:hover {
+    color: #a07c54;
+  }
+  .dropdown-content {
+    display: none;
+    margin-left: 10px;
+  }
+  .dropdown-content a {
+    font-size: 13px;
+  }
+  .main {
+    margin-left: 300px;
+    overflow: hidden;
+  }
+  .carousel {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+  }
+  .carousel img {
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+  }
+  .carousel img.active {
+    opacity: 1;
+  }
+  .content-section {
+    padding: 60px;
+    max-width: 800px;
+    background-color: rgba(255, 255, 255, 0.85);
+    margin: 20px;
+    border-radius: 10px;
+  }
+</style>
+</head>
+<body>
+  <div class="sidebar">
+    <div class="logo">
+      <img src="./image/probity.png">
+    </div>
+    <div class="menu">
+      <div class="dropdown" onclick="toggleDropdown('projects')">COMPLETED PROJECTS ▾</div>
+      <div id="projects" class="dropdown-content">
+        <a href="#" onclick="showImage('brentwood2')">Brentwood Park II</a>
+        <a href="#" onclick="showImage('beverly2')">Beverly Hills II</a>
+        <a href="#" onclick="showImage('hollywood')">Hollywood Canyon</a>
+        <a href="#" onclick="showImage('sullivan')">Sullivan Canyon</a>
+        <a href="#" onclick="showImage('westhollywood')">West Hollywood</a>
+        <a href="#" onclick="showImage('brentwoodpark')">Brentwood Park</a>
+        <a href="#" onclick="showImage('brentwood')">Brentwood</a>
+        <a href="#" onclick="showImage('beverly')">Beverly Hills</a>
+        <a href="#" onclick="showImage('belair')">Bel Air</a>
+        <a href="#" onclick="showImage('palisades')">Palisades</a>
+      </div>
+
+      <a href="#" onclick="showUnderConstruction()">UNDER CONSTRUCTION</a>
+
+      <div class="dropdown" onclick="toggleDropdown('featured')">FEATURED IN ▾</div>
+      <div id="featured" class="dropdown-content">
+        <a href="#" onclick="showImage('luxe')">Luxe Interiors + Design</a>
+        <a href="#" onclick="showImage('dezeen')">Dezeen</a>
+        <a href="#" onclick="showImage('wallpaper')">Wallpaper*</a>
+        <a href="#" onclick="showImage('ad')">Architectural Digest</a>
+        <a href="#" onclick="showImage('vogue')">Vogue Living</a>
+        <a href="#" onclick="showImage('elle')">Elle Decor</a>
+        <a href="#" onclick="showImage('dwell')">Dwell</a>
+        <a href="#" onclick="showImage('interiors')">The World of Interiors</a>
+      </div>
+
+      <a href="#" onclick="showAbout()">ABOUT</a>
+      <a href="#" onclick="showContact()">CONTACT</a>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="carousel" id="carousel">
+      <img src="./image/1.png" class="active" alt="House 1">
+      <img src="./image/2.png" alt="House 2">
+      <img src="./image/3.png" alt="House 3">
+      <img src="./image/4.png" alt="House 4">
+      <img src="./image/5.png" alt="House 5">
+      <img src="./image/6.png" alt="House 6">
+    </div>
+
+    <div id="content" class="content-section"></div>
+  </div>
+
+<script>
+let currentIndex = 0;
+const images = document.querySelectorAll('.carousel img');
+setInterval(() => {
+  images[currentIndex].classList.remove('active');
+  currentIndex = (currentIndex + 1) % images.length;
+  images[currentIndex].classList.add('active');
+}, 4000);
+
+function toggleDropdown(id) {
+  const dropdown = document.getElementById(id);
+  dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+}
+
+function showImage(name) {
+  document.getElementById('content').innerHTML = `<img src='${name}.jpg' style='width:100%; border-radius:10px;'>`;
+}
+
+function showUnderConstruction() {
+  document.getElementById('content').innerHTML = `<h2>More projects coming soon...</h2>`;
+}
+
+function showAbout() {
+  document.getElementById('content').innerHTML = `<p>OVER THE PAST 20+ YEARS, Brian Valle has built a reputation as one of the premier builders in Los Angeles.<br><br>He was the first employee for Richard Holz, Inc. (RHI) – a high end general contractor in Los Angeles – and was critical in their growth and expansion as they became one of the top home builders in West LA. Brian is known for his one of a kind work ethic and leadership abilities in overseeing a wide range of home construction throughout Los Angeles. Although the homes he has built are special and unique, Brian’s long resume has one common thread: each home built under his guidance is totally custom and detail-oriented.<br><br>In 2013, Brian partnered with Robert Reinis (also a former employee at RHI) to start Valle Reinis Builders, Inc. (VRB). The goal for VRB was simple: to build unique, high-end homes on schedule and on budget, and walk away with a satisfied home owner. Since their inception, VRB has taken on a full slate of projects ranging from ground-up building to extensive remodels. VRB continues the tradition of building one of a kind homes through partnerships with the finest craftsman subcontractors while simultaneously collaborating directly with the various architects, designers and landscapers that work on our jobs.<br><br>Contractors license: B 839178</p>`;
+}
+
+function showContact() {
+  document.getElementById('content').innerHTML = `<p><strong>11556 SANTA MONICA BLVD</strong><br>LOS ANGELES, CA 90025<br><br>PH: (310) 979-1092<br>FAX: (310) 979-1093<br>EMAIL: INFO@VALLEREINIS.COM</p>`;
+}
+</script>
+</body>
+</html>
